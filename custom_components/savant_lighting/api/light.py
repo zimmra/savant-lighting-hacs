@@ -72,7 +72,7 @@ class SavantLight:
 
     def load_state_name(self):
         load_id = self.load[0].id
-        if self.registry is not None and self.registry.host_type != 'NUC':
+        if self.registry is not None and self.registry.host_type != 'NUC' and self.registry.l_type == 'Pro':
             load_address = self.intAddress << 16 | load_id - 1 & 1023
         else:
             load_address = self.intAddress << 7 | load_id - 1 & 15
