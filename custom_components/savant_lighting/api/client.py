@@ -105,7 +105,7 @@ class MessageHandler:
         _LOGGER.debug('received: uri: %s, messages: %s', ws_message.URI, ws_message.messages)
         match ws_message.URI:
             case uris.SESSION_DEVICE_RECOGNIZED:
-                self.registry.host_type = ws_message.messages[0]['lType']
+                self.registry.host_type = ws_message.messages[0]['controllerType']
             case uris.LIGHTING_DEVICE_LIST:
                 for light in [SavantLight(self.registry, msg) for msg in ws_message.messages]:
                     self.registry.lights[light.address] = light
